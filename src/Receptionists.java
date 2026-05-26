@@ -1,15 +1,51 @@
-public class Receptionists  extends  Persons{
-    public Receptionists(String name, int id, String role) {
-        super(name, id, role);
+public class Receptionists extends HospitalServices{
+    private  int  deskNumber;
+    private Persons Persons;
+
+    public  Receptionists( int deskNumber, Persons Persons){
+        this.deskNumber=deskNumber;
+        this.Persons= Persons;
+    }
+    public  void display(){
+        Persons.display();
+        System.out.println(" desk number:"+ deskNumber);
+
     }
 
     @Override
-    public void patientRegistration() {
-        System.out.println(" I need to register you in our system, your detail please? ");
+    public void appointmentScheduling() {
+        System.out.println(Persons.getPersonName()+" do not schedule the appointment");
+
     }
 
     @Override
-    public void emergencyCaseHandling() {
-        System.out.println(" WELCOME please ! what is your case? ");
+    public double billingOperation(double amount, String assuranceCode) {
+        double discount= amount* 0.10;
+        double pay= amount- discount;
+        System.out.println(" insurance :"+ assuranceCode +" discountApplied.pay:"+pay);
+        return pay;
+    }
+
+    @Override
+    public double billingOperation(double amount) {
+        System.out.println("service fee:"+ amount);
+        return amount;
+    }
+
+    @Override
+    public void medicalHistoryTracking(String patientName) {
+        System.out.println(Persons.getPersonName());
+        System.out.println( "is polling the record of patient"+ patientName);
+
+    }
+
+    @Override
+    public void emergenceCaseHandling() {
+        System.out.println(Persons.getPersonName()+"  welcoming emergencies and alerting emergency team!");
+
+    }
+    public void patientRegistration( String patientName){
+        System.out.println("Helperdesk 1"+ Persons.getPersonName());
+        System.out.println("registering :"+patientName);
     }
 }
